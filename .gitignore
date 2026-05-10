@@ -22,3 +22,6 @@ composer.lock
 
 .omc
 .claude
+.beads
+CLAUDE.md
+AGENTS.md
