@@ -1,5 +1,11 @@
 # Redirect Changelog
 
+## 5.0.0-beta.3 - 2026-12-08
+
+### Fixed
+
+- Fixed a 404 on the site root, such as a `POST /` with an unknown action, redirecting to the first static redirect's destination. Static redirects now match the requested URI exactly, so a URI containing `*`, a comma or a leading `not ` no longer matches other redirects either.
+
 ## 5.0.0-beta.2 - 2026-05-09
 
 ### Added
