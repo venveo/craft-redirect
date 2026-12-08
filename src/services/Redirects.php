@@ -206,10 +206,10 @@ class Redirects extends Component
             ->siteId($siteId)
             ->status(Redirect::STATUS_LIVE);
 
+        // matchingUri() compares exactly; sourceUrl() would parse the URI as a query param.
         /** @var Redirect[] $staticRedirects */
         $staticRedirects = (clone $baseQuery)
-            ->type(Redirect::TYPE_STATIC)
-            ->sourceUrl($uri)
+            ->matchingUri($uri)
             ->all();
 
         /** @var Redirect[] $dynamicRedirects */

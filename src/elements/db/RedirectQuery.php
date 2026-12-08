@@ -152,6 +152,20 @@ class RedirectQuery extends ElementQuery
     }
 
     /**
+     * Sets the [[matchingUri]] property.
+     *
+     * @param string|null $value The property value
+     *
+     * @return static self reference
+     */
+    public function matchingUri($value): RedirectQuery
+    {
+        $this->matchingUri = $value;
+
+        return $this;
+    }
+
+    /**
      * Sets the [[handle]] property.
      *
      * @param string|string[]|null $value The property value
@@ -265,7 +279,8 @@ class RedirectQuery extends ElementQuery
             $this->subQuery->andWhere(Db::parseDateParam('venveo_redirects.hitAt', $this->hitAt));
         }
 
-        if ($this->matchingUri) {
+        // An empty URI (a 404 on the site root) must still filter, so it matches no redirect rather than all of them.
+        if ($this->matchingUri !== null) {
             $this->subQuery->andWhere([
                 'and',
                 ['[[venveo_redirects.type]]' => 'static'],
