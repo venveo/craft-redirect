@@ -1,5 +1,9 @@
 # Redirect Changelog
 
+## 5.0.0 - 2026-12-16
+
+- Stable release of 5.0.0-beta.3; no code changes.
+
 ## 5.0.0-beta.3 - 2026-12-08
 
 ### Fixed
